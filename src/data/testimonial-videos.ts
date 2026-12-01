@@ -3,9 +3,6 @@
  * "המלצות" (18pUZetWxUPSPArUirMhf3zXc-swlgWS_).
  *
  * Compressed for the web into public/testimonials/.
- * Nitai Nakel and Shirley SurMom source files were over the 100 MB
- * download cap, so they are listed here but omitted from the site
- * until those files can be fetched.
  */
 
 export type TestimonialVideo = {
@@ -42,6 +39,25 @@ export const TESTIMONIAL_VIDEOS: TestimonialVideo[] = [
     reviewId: "088f2644-2d37-4012-992d-0e7c6cd392b2",
   },
   {
+    id: "nitai-nakel",
+    src: "/testimonials/nitai-nakel.mp4",
+    poster: "/testimonials/nitai-nakel.jpg",
+    nameEn: "Nitai Nakel",
+    nameHb: "ניתאי נקל",
+    companyEn: "Bold Academy",
+    companyHb: "Bold Academy",
+    reviewId: "df814855-aeab-42f0-b4e9-cab5763d6fa7",
+  },
+  {
+    id: "shirley-surmom",
+    src: "/testimonials/shirley-surmom.mp4",
+    poster: "/testimonials/shirley-surmom.jpg",
+    nameEn: "Shirley SurMom",
+    nameHb: "שירלי SurMom",
+    companyEn: "SurMom",
+    companyHb: "SurMom",
+  },
+  {
     id: "maalomi",
     src: "/testimonials/maalomi.mp4",
     poster: "/testimonials/maalomi.jpg",
@@ -62,27 +78,6 @@ export const TESTIMONIAL_VIDEOS: TestimonialVideo[] = [
     reviewId: "a25fd373-9f6c-4bd6-aa85-29eb7c8a2e3e",
   },
 ];
-
-/** Drive originals that could not be downloaded (over 100 MB). */
-export const PENDING_TESTIMONIAL_VIDEOS = [
-  {
-    id: "nitai-nakel",
-    driveFileId: "1v44DRJr6jjed85PFAh8ChTkYuT0jtitS",
-    driveName: "המלצה - ניתאי נקל.mp4",
-    sizeBytes: 199278750,
-    nameEn: "Nitai Nakel",
-    nameHb: "ניתאי נקל",
-    reviewId: "df814855-aeab-42f0-b4e9-cab5763d6fa7",
-  },
-  {
-    id: "shirley-surmom",
-    driveFileId: "1UkHWEYSqq13HKkNXVdcnBvqaYhFZmVJz",
-    driveName: "המלצה - שירלי SurMom - 59s v2.mp4",
-    sizeBytes: 164288878,
-    nameEn: "Shirley SurMom",
-    nameHb: "שירלי SurMom",
-  },
-] as const;
 
 export const TESTIMONIAL_VIDEOS_LABEL_EN = "From the clients themselves";
 export const TESTIMONIAL_VIDEOS_LABEL_HB = "מהלקוחות עצמם";
