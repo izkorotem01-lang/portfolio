@@ -4,7 +4,7 @@ import { SectionWrapper } from "@/components/rizz/ui/SectionWrapper";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import { cmsImageUrl } from "@/lib/sanityImage";
-import { shouldHideFounderBadge } from "@/data/rizz-itzko-overrides";
+import { founderPhotoOverride, shouldHideFounderBadge } from "@/data/rizz-itzko-overrides";
 export const FoundersSection = () => {
   const { rizzPage, requirePick } = useSiteContent();
   const { dir } = useLanguage();
@@ -79,8 +79,14 @@ export const FoundersSection = () => {
                     return shouldHideFounderBadge(text) ? undefined : text;
                   })(),
                   variant: (founder.variant as "portrait" | "team" | undefined) ?? "portrait",
-                  image: cmsImageUrl(founder.imageUrl, founder.imageRef),
-                  backImage: cmsImageUrl(founder.backImageUrl, founder.backImageRef),
+                  image:
+                    founderPhotoOverride(
+                      requirePick(founder.name, `rizzPage.founders.cards[${i}].name`),
+                    ) ?? cmsImageUrl(founder.imageUrl, founder.imageRef),
+                  backImage:
+                    founderPhotoOverride(
+                      requirePick(founder.name, `rizzPage.founders.cards[${i}].name`),
+                    ) ?? cmsImageUrl(founder.backImageUrl, founder.backImageRef),
                   showBioLabel: bioLabels.showBio,
                   hideBioLabel: bioLabels.hideBio,
                 }}

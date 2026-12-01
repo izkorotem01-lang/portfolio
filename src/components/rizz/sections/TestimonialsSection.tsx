@@ -7,7 +7,11 @@ import {
 } from "@/components/rizz/ui/TestimonialsMarquee";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { applyReviewTextOverride } from "@/data/rizz-itzko-overrides";
+import { TestimonialVideos } from "@/components/rizz/ui/TestimonialVideos";
+import {
+  applyReviewTextOverride,
+  isYoutubeCommentReview,
+} from "@/data/rizz-itzko-overrides";
 
 const MIN_MARQUEE_REVIEWS = 8;
 
@@ -46,7 +50,11 @@ export const TestimonialsSection = () => {
           quote: applyReviewTextOverride(review.id, pick(review.text) ?? ""),
           stars: review.rating || 5,
         }))
-        .filter((review) => review.quote.trim().length > 0);
+        .filter(
+          (review) =>
+            review.quote.trim().length > 0 &&
+            !isYoutubeCommentReview(review.name, review.company),
+        );
 
     return ensureMinimumReviews(mapped);
   }, [reviews, requirePick]);
@@ -73,6 +81,8 @@ export const TestimonialsSection = () => {
           </h2>
         </SectionWrapper>
       </div>
+
+      <TestimonialVideos />
 
       <SectionWrapper>
         <TestimonialsMarquee
