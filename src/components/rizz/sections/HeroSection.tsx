@@ -54,6 +54,11 @@ export const HeroSection = () => {
       style={{ isolation: "isolate" }}
       dir={dir}
     >
+      {/* Slow-moving ambient light so the opening background is not static. */}
+      <div className="hero-ambient" aria-hidden="true">
+        <div className="hero-ambient__blob hero-ambient__blob--blue" />
+        <div className="hero-ambient__blob hero-ambient__blob--orange" />
+      </div>
       {/* Mobile: image stacked above content */}
       <div className="relative z-0 w-full shrink-0 overflow-hidden bg-[#030712] md:hidden hero-section-image-mobile">
         <img

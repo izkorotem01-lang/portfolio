@@ -7,6 +7,7 @@ import {
 } from "@/components/rizz/ui/TestimonialsMarquee";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { applyReviewTextOverride } from "@/data/rizz-itzko-overrides";
 
 const MIN_MARQUEE_REVIEWS = 8;
 
@@ -42,7 +43,7 @@ export const TestimonialsSection = () => {
           id: review.id,
           name: review.name,
           company: review.company,
-          quote: pick(review.text),
+          quote: applyReviewTextOverride(review.id, pick(review.text) ?? ""),
           stars: review.rating || 5,
         }))
         .filter((review) => review.quote.trim().length > 0);

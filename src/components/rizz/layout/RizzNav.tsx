@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import rizzIcon from "@/assets/icon-nobg.png";
+import rizzLogo from "@/assets/title.png";
 import { RizzButton } from "@/components/rizz/ui/RizzButton";
 import { LanguageSwitcher } from "@/components/rizz/ui/LanguageSwitcher";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -63,11 +63,13 @@ export const RizzNav = () => {
           className="relative z-10 flex items-center shrink-0"
         >
           <img
-            src={rizzIcon}
+            src={rizzLogo}
             alt={requirePick(nav.logoAlt, "rizzPage.nav.logoAlt")}
             className={cn(
-              "w-auto transition-all duration-300",
-              scrolled ? "h-16" : "h-28",
+              "w-auto object-contain object-left transition-all duration-300",
+              scrolled
+                ? "h-11 max-w-[200px] md:h-12 md:max-w-[240px]"
+                : "h-14 max-w-[200px] sm:h-16 sm:max-w-[240px] md:h-[72px] md:max-w-[280px]",
             )}
           />
         </a>
@@ -120,9 +122,9 @@ export const RizzNav = () => {
                   className="flex items-center shrink-0"
                 >
                   <img
-                    src={rizzIcon}
+                    src={rizzLogo}
                     alt={requirePick(nav.logoAlt, "rizzPage.nav.logoAlt")}
-                    className="h-20 w-auto"
+                    className="h-14 w-auto max-w-[220px] object-contain object-left sm:h-16"
                   />
                 </a>
                 <button

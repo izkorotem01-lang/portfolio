@@ -66,8 +66,10 @@ export const FAQ_COPY_EN = {
       q: "How long is a typical engagement?",
       a: "We start with a 3-month pilot. If it's working for both sides, we move to a yearly contract — because businesses that are actually growing need content consistency, not a one-off project.",
     },
-    // OPEN: "How long does it take to get my finished video?" — answer still
-    // pending from the team (see plan's Next Steps). Add it here once confirmed.
+    {
+      q: "How long does it take to get my finished video?",
+      a: "It's not priced per video — we work in packages. If it's a single video, usually within 1–2 days. Packages are typically delivered within 7 business days, depending on the package.",
+    },
   ],
 } as const;
 

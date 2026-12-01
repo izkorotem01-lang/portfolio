@@ -51,12 +51,7 @@ export const ProofCardItem = ({ card }: { card: ProofCard }) => {
 
         {/* Stat leads the card (Copy Overhaul Plan): bigger and above the quote. */}
         {hasStats && (
-          <div
-            className="proof-card-stats-bar proof-card-stats-bar--lead"
-            style={{
-              gridTemplateColumns: `repeat(${Math.min(card.statistics.length, 4)}, minmax(0, 1fr))`,
-            }}
-          >
+          <div className="proof-card-stats-bar proof-card-stats-bar--lead">
             {card.statistics.map((stat) => (
               <div key={stat.id} className="proof-card-stat-item">
                 <div className="proof-card-stat-value">{stat.value}</div>

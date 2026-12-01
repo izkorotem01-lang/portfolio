@@ -31,8 +31,8 @@ const Index = () => {
         <PortfolioSection />
         <TestimonialsSection />
         <FoundersSection />
-        <FaqSection />
         <FinalCtaSection />
+        <FaqSection />
       </main>
       <RizzFooter />
     </>

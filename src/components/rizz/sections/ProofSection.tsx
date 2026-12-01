@@ -4,6 +4,7 @@ import { SectionWrapper } from "@/components/rizz/ui/SectionWrapper";
 import { TrustedByWheel } from "@/components/rizz/ui/TrustedByWheel";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import { useMemo } from "react";
+import { applyProofCardOverrides } from "@/data/rizz-itzko-overrides";
 
 export const ProofSection = () => {
   const { proofCards, isLoading, rizzPage, requirePick } = useSiteContent();
@@ -13,7 +14,7 @@ export const ProofSection = () => {
     if (proofCards.length === 0) {
       throw new Error("Missing required proofCards in Sanity (no fallbacks).");
     }
-    return proofCards.filter(
+    return proofCards.map(applyProofCardOverrides).filter(
       (card) =>
         card.clientName ||
         card.clientRole ||
