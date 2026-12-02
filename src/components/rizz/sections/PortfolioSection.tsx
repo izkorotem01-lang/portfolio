@@ -24,6 +24,13 @@ import {
 import { loadBakedPortfolio } from "@/lib/cmsContent";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
+import {
+  PORTFOLIO_FIELDS,
+  PORTFOLIO_FIELD_INTRO_EN,
+  PORTFOLIO_FIELD_INTRO_HB,
+  type PortfolioFieldId,
+  videoBelongsToField,
+} from "@/data/portfolio-field-map";
 
 const PortfolioVideoCard = ({
   video,
@@ -102,6 +109,7 @@ export const PortfolioSection = () => {
   if (!rizzPage?.portfolio) throw new Error("Missing required Sanity content: rizzPage.portfolio");
   const portfolioCopy = rizzPage.portfolio;
   const [activeCategory, setActiveCategory] = useState("all");
+  const [activeField, setActiveField] = useState<PortfolioFieldId>("all");
   const [categories, setCategories] = useState<PortfolioCategory[]>([]);
   const [videos, setVideos] = useState<PortfolioVideo[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -158,10 +166,19 @@ export const PortfolioSection = () => {
 
   const maxVideosDisplayed = DEFAULT_PORTFOLIO_VIDEO_LIMIT;
 
-  const filteredVideos = useMemo(
-    () => getPortfolioVideosForCategory(videos, activeCategory, maxVideosDisplayed),
-    [activeCategory, videos, maxVideosDisplayed],
+  const videosInField = useMemo(
+    () =>
+      videos.filter((video) =>
+        videoBelongsToField(video.id, video.categoryId, activeField),
+      ),
+    [videos, activeField],
   );
+
+  const filteredVideos = useMemo(() => {
+    // When a vertical is selected, show every matched video (not the default 8).
+    const limit = activeField === "all" ? maxVideosDisplayed : videosInField.length;
+    return getPortfolioVideosForCategory(videosInField, activeCategory, limit);
+  }, [activeCategory, videosInField, maxVideosDisplayed, activeField]);
 
   const openLightbox = (video: PortfolioVideo) => {
     setLightboxVideo(video);
@@ -185,6 +202,31 @@ export const PortfolioSection = () => {
               {requirePick(portfolioCopy.titleAccent, "rizzPage.portfolio.titleAccent")}
             </span>
           </h2>
+        </SectionWrapper>
+
+        <SectionWrapper delay={0.04}>
+          <div className="portfolio-field-jump">
+            <p className="portfolio-field-jump__label">
+              {language === "hb" ? PORTFOLIO_FIELD_INTRO_HB : PORTFOLIO_FIELD_INTRO_EN}
+            </p>
+            <div className="portfolio-field-jump__buttons" role="group" aria-label={language === "hb" ? PORTFOLIO_FIELD_INTRO_HB : PORTFOLIO_FIELD_INTRO_EN}>
+              {PORTFOLIO_FIELDS.map((field) => (
+                <button
+                  key={field.id}
+                  type="button"
+                  className={
+                    activeField === field.id
+                      ? "portfolio-field-jump__btn is-active"
+                      : "portfolio-field-jump__btn"
+                  }
+                  aria-pressed={activeField === field.id}
+                  onClick={() => setActiveField(field.id)}
+                >
+                  {language === "hb" ? field.labelHb : field.labelEn}
+                </button>
+              ))}
+            </div>
+          </div>
         </SectionWrapper>
 
         <SectionWrapper delay={0.05}>

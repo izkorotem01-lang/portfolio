@@ -4,6 +4,7 @@ import { SectionWrapper } from "@/components/rizz/ui/SectionWrapper";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import { cmsImageUrl } from "@/lib/sanityImage";
+import { founderPhotoOverride, shouldHideFounderBadge } from "@/data/rizz-itzko-overrides";
 export const FoundersSection = () => {
   const { rizzPage, requirePick } = useSiteContent();
   const { dir } = useLanguage();
@@ -67,12 +68,26 @@ export const FoundersSection = () => {
                     ? requirePick(founder.keywords, `rizzPage.founders.cards[${i}].keywords`)
                     : undefined,
                   bio: requirePick(founder.bio, `rizzPage.founders.cards[${i}].bio`),
-                  badge: founder.badge
-                    ? requirePick(founder.badge, `rizzPage.founders.cards[${i}].badge`)
-                    : undefined,
+                  badge: (() => {
+                    if (!founder.badge) return undefined;
+                    const text = requirePick(
+                      founder.badge,
+                      `rizzPage.founders.cards[${i}].badge`,
+                    );
+                    // Pending Sanity: clear rizzPage.founders.cards[Pelle Bino].badge
+                    // ("AI Agents — Coming Soon" / "סוכני AI — בקרוב").
+                    return shouldHideFounderBadge(text) ? undefined : text;
+                  })(),
                   variant: (founder.variant as "portrait" | "team" | undefined) ?? "portrait",
-                  image: cmsImageUrl(founder.imageUrl, founder.imageRef),
-                  backImage: cmsImageUrl(founder.backImageUrl, founder.backImageRef),                  showBioLabel: bioLabels.showBio,
+                  image:
+                    founderPhotoOverride(
+                      requirePick(founder.name, `rizzPage.founders.cards[${i}].name`),
+                    ) ?? cmsImageUrl(founder.imageUrl, founder.imageRef),
+                  backImage:
+                    founderPhotoOverride(
+                      requirePick(founder.name, `rizzPage.founders.cards[${i}].name`),
+                    ) ?? cmsImageUrl(founder.backImageUrl, founder.backImageRef),
+                  showBioLabel: bioLabels.showBio,
                   hideBioLabel: bioLabels.hideBio,
                 }}
               />

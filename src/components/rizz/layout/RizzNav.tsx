@@ -2,12 +2,13 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import rizzIcon from "@/assets/icon-nobg.png";
+import rizzLogo from "@/assets/title.png";
 import { RizzButton } from "@/components/rizz/ui/RizzButton";
 import { LanguageSwitcher } from "@/components/rizz/ui/LanguageSwitcher";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { localePath } from "@/i18n/locale";
 import { RIZZ_CONTACT } from "@/data/rizz-contact";
+import { SERVICES_NAV_LINK_EN } from "@/data/rizz-copy-overhaul";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 
 export const RizzNav = () => {
@@ -15,6 +16,13 @@ export const RizzNav = () => {
   const { rizzPage, requirePick } = useSiteContent();
   if (!rizzPage?.nav) throw new Error("Missing required Sanity content: rizzPage.nav");
   const nav = rizzPage.nav;
+  // "Services" link added in code for EN until the Sanity nav is updated.
+  const sanityLinks = nav.links ?? [];
+  const hasServices = sanityLinks.some((l) => l.href === SERVICES_NAV_LINK_EN.href);
+  const navLinks =
+    urlLocale === "en" && !hasServices
+      ? [{ label: { en: SERVICES_NAV_LINK_EN.label }, href: SERVICES_NAV_LINK_EN.href }, ...sanityLinks]
+      : sanityLinks;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -55,17 +63,19 @@ export const RizzNav = () => {
           className="relative z-10 flex items-center shrink-0"
         >
           <img
-            src={rizzIcon}
+            src={rizzLogo}
             alt={requirePick(nav.logoAlt, "rizzPage.nav.logoAlt")}
             className={cn(
-              "w-auto transition-all duration-300",
-              scrolled ? "h-16" : "h-28",
+              "w-auto object-contain object-left transition-all duration-300",
+              scrolled
+                ? "h-11 max-w-[200px] md:h-12 md:max-w-[240px]"
+                : "h-14 max-w-[200px] sm:h-16 sm:max-w-[240px] md:h-[72px] md:max-w-[280px]",
             )}
           />
         </a>
 
         <nav className="pointer-events-none absolute inset-x-0 hidden items-center justify-center gap-8 md:flex">
-          {(nav.links ?? []).map((link, index) => (
+          {navLinks.map((link, index) => (
             <a
               key={`${link.href ?? "link"}-${index}`}
               href={link.href}
@@ -112,9 +122,9 @@ export const RizzNav = () => {
                   className="flex items-center shrink-0"
                 >
                   <img
-                    src={rizzIcon}
+                    src={rizzLogo}
                     alt={requirePick(nav.logoAlt, "rizzPage.nav.logoAlt")}
-                    className="h-20 w-auto"
+                    className="h-14 w-auto max-w-[220px] object-contain object-left sm:h-16"
                   />
                 </a>
                 <button
@@ -125,7 +135,7 @@ export const RizzNav = () => {
                 </button>
               </div>
               <nav className="flex flex-col gap-6">
-                {(nav.links ?? []).map((link, index) => (
+                {navLinks.map((link, index) => (
                   <a
                     key={`${link.href ?? "link"}-${index}`}
                     href={link.href}
