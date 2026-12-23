@@ -5,9 +5,10 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import { cmsImageUrl } from "@/lib/sanityImage";
 import { founderPhotoOverride, shouldHideFounderBadge } from "@/data/rizz-itzko-overrides";
+import { hebrewFounderCopyOverride } from "@/data/rizz-hebrew-copy-overrides";
 export const FoundersSection = () => {
   const { rizzPage, requirePick } = useSiteContent();
-  const { dir } = useLanguage();
+  const { dir, language } = useLanguage();
   if (!rizzPage?.founders) throw new Error("Missing required Sanity content: rizzPage.founders");
   const copy = rizzPage.founders;
   const bioLabels = {
@@ -55,19 +56,28 @@ export const FoundersSection = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {cards.map((founder, i) => (
+          {cards.map((founder, i) => {
+            const name = requirePick(founder.name, `rizzPage.founders.cards[${i}].name`);
+            const hbCopy = language === "hb" ? hebrewFounderCopyOverride(name) : undefined;
+            return (
             <SectionWrapper
-              key={`${requirePick(founder.name, `rizzPage.founders.cards[${i}].name`)}-${i}`}
+              key={`${name}-${i}`}
               delay={i * 0.12}
             >
               <FounderFlipCard
                 founder={{
-                  name: requirePick(founder.name, `rizzPage.founders.cards[${i}].name`),
-                  role: requirePick(founder.role, `rizzPage.founders.cards[${i}].role`),
-                  keywords: founder.keywords
-                    ? requirePick(founder.keywords, `rizzPage.founders.cards[${i}].keywords`)
-                    : undefined,
-                  bio: requirePick(founder.bio, `rizzPage.founders.cards[${i}].bio`),
+                  name,
+                  role:
+                    hbCopy?.role ??
+                    requirePick(founder.role, `rizzPage.founders.cards[${i}].role`),
+                  keywords:
+                    hbCopy?.keywords ??
+                    (founder.keywords
+                      ? requirePick(founder.keywords, `rizzPage.founders.cards[${i}].keywords`)
+                      : undefined),
+                  bio:
+                    hbCopy?.bio ??
+                    requirePick(founder.bio, `rizzPage.founders.cards[${i}].bio`),
                   badge: (() => {
                     if (!founder.badge) return undefined;
                     const text = requirePick(
@@ -80,19 +90,16 @@ export const FoundersSection = () => {
                   })(),
                   variant: (founder.variant as "portrait" | "team" | undefined) ?? "portrait",
                   image:
-                    founderPhotoOverride(
-                      requirePick(founder.name, `rizzPage.founders.cards[${i}].name`),
-                    ) ?? cmsImageUrl(founder.imageUrl, founder.imageRef),
+                    founderPhotoOverride(name) ?? cmsImageUrl(founder.imageUrl, founder.imageRef),
                   backImage:
-                    founderPhotoOverride(
-                      requirePick(founder.name, `rizzPage.founders.cards[${i}].name`),
-                    ) ?? cmsImageUrl(founder.backImageUrl, founder.backImageRef),
+                    founderPhotoOverride(name) ?? cmsImageUrl(founder.backImageUrl, founder.backImageRef),
                   showBioLabel: bioLabels.showBio,
                   hideBioLabel: bioLabels.hideBio,
                 }}
               />
             </SectionWrapper>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
