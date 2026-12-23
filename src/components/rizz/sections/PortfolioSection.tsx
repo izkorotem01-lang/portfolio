@@ -31,22 +31,27 @@ import {
   type PortfolioFieldId,
   videoBelongsToField,
 } from "@/data/portfolio-field-map";
+import { fixHebrewLatinGlue } from "@/data/rizz-hebrew-copy-overrides";
 
 const PortfolioVideoCard = ({
   video,
   onOpen,
   untitledLabel,
+  language,
 }: {
   video: PortfolioVideo;
   onOpen: () => void;
   untitledLabel: string;
+  language: string;
 }) => {
   const isYouTube = isYouTubeUrl(video.videoUrl);
   const isReel = isUploadedReelVideo(video);
   const thumbnailUrl =
     video.thumbnailUrl ||
     (isYouTube ? getYouTubeThumbnail(video.videoUrl) : undefined);
-  const title = video.title || video.titleHe || untitledLabel;
+  const rawTitle = video.title || video.titleHe || untitledLabel;
+  // Hebrew page: separate a Hebrew prefix glued to a Latin word ("בEtsy" -> "ב-Etsy").
+  const title = language === "hb" ? fixHebrewLatinGlue(rawTitle) : rawTitle;
 
   return (
     <button
@@ -255,6 +260,7 @@ export const PortfolioSection = () => {
               <SectionWrapper key={video.id} delay={index * 0.04}>
                 <PortfolioVideoCard
                   video={video}
+                  language={language}
                   onOpen={() => openLightbox(video)}
                   untitledLabel={requirePick(portfolioCopy.untitled, "rizzPage.portfolio.untitled")}
                 />
