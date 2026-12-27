@@ -6,6 +6,7 @@
  */
 
 import type { ProofCard } from "@/lib/sanitySite";
+import type { ContentLocale } from "@/i18n/locale";
 // New partner portraits supplied by Pelle on 23 Dec 2026 (replace the studio crops).
 import rotemStudio from "@/assets/founders/rotem-portrait.webp";
 import shakedStudio from "@/assets/founders/shaked-portrait.webp";
@@ -65,4 +66,50 @@ export const founderPhotoOverride = (name: string): string | undefined => {
   if (n.includes("shaked") || n.includes("שקד")) return shakedStudio;
   if (n.includes("pelle") || n.includes("פלא")) return pelleStudio;
   return undefined;
+};
+
+/**
+ * Written review cards (marquee) show the Sanity review name and company, which are
+ * English-only and were not updated by Pelle's 23 Dec 2026 name corrections.
+ * Apply those corrections in code, per language, without writing to live Sanity.
+ */
+const YISHAI_REVIEW_IDS = new Set([
+  "deaf4f4e-3b4a-4b6e-a2d7-ec171e8d321a",
+  "0c2b0bbd-770c-4e6d-927c-d7ec44f5175f",
+  "f9811a5c-09d9-416b-9021-1332f5b7869b",
+]);
+/** Ma'alomi review (Sanity name is "Ma'al"). */
+const MAALOMI_REVIEW_ID = "115cc0da-1963-4367-94d5-dac51df2747e";
+const AMOR_REVIEW_ID = "a25fd373-9f6c-4bd6-aa85-29eb7c8a2e3e";
+
+export const applyReviewIdentityOverride = (
+  reviewId: string,
+  name: string,
+  company: string | undefined,
+  language: ContentLocale,
+): { name: string; company: string | undefined } => {
+  // Padded marquee copies use ids like "<id>-pad-9".
+  const id = reviewId.replace(/-pad-\d+$/, "");
+  const hb = language === "hb";
+
+  if (YISHAI_REVIEW_IDS.has(id) || name === "Yishai Gabian") {
+    return {
+      name: hb ? "ישי גביאן" : "Yishai Gabian",
+      company: hb ? "אטסי האנטרס אקדמי" : "Etsy Hunters Academy",
+    };
+  }
+  if (id === MAALOMI_REVIEW_ID || name === "Ma'al" || name === "Ma'alomi") {
+    return {
+      name: hb ? "אופיר מעלומי" : "Ofir Ma'alomi",
+      // No Latin spelling of this company exists in the project, so keep the Hebrew name.
+      company: "קרטלוקיישן",
+    };
+  }
+  if (id === AMOR_REVIEW_ID || name === "Amor") {
+    return {
+      name: hb ? "אופק אמור" : "Ofek Amor",
+      company: hb ? "לקוח" : company,
+    };
+  }
+  return { name, company };
 };
