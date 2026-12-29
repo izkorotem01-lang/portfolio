@@ -9,6 +9,7 @@ import { useSiteContent } from "@/contexts/SiteContentContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { TestimonialVideos } from "@/components/rizz/ui/TestimonialVideos";
 import {
+  applyReviewIdentityOverride,
   applyReviewTextOverride,
   isYoutubeCommentReview,
 } from "@/data/rizz-itzko-overrides";
@@ -33,7 +34,7 @@ const ensureMinimumReviews = (items: TestimonialMarqueeItem[]): TestimonialMarqu
 };
 
 export const TestimonialsSection = () => {
-  const { dir } = useLanguage();
+  const { dir, language } = useLanguage();
   const { reviews, rizzPage, pick, requirePick } = useSiteContent();
   if (!rizzPage?.testimonials) {
     throw new Error("Missing required Sanity content: rizzPage.testimonials");
@@ -43,13 +44,21 @@ export const TestimonialsSection = () => {
   const items = useMemo<TestimonialMarqueeItem[]>(() => {
     const mapped =
       reviews
-        .map((review) => ({
+        .map((review) => {
+          const identity = applyReviewIdentityOverride(
+            review.id,
+            review.name,
+            review.company,
+            language,
+          );
+          return {
           id: review.id,
-          name: review.name,
-          company: review.company,
+          name: identity.name,
+          company: identity.company,
           quote: applyReviewTextOverride(review.id, pick(review.text) ?? ""),
           stars: review.rating || 5,
-        }))
+          };
+        })
         .filter(
           (review) =>
             review.quote.trim().length > 0 &&
@@ -57,7 +66,7 @@ export const TestimonialsSection = () => {
         );
 
     return ensureMinimumReviews(mapped);
-  }, [reviews, requirePick]);
+  }, [reviews, requirePick, language]);
 
   const starsLabel = (count: number) =>
     `${count} ${requirePick(copy.starsAriaSuffix, "rizzPage.testimonials.starsAriaSuffix")}`;
