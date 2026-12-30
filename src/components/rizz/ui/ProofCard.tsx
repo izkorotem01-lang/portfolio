@@ -2,9 +2,13 @@ import type { ProofCard } from "@/lib/sanitySite";
 import { ProofCardBottomMedia } from "@/components/rizz/ui/ProofCardBottomMedia";
 import { ProofCardMediaBlock } from "@/components/rizz/ui/ProofCardMediaBlock";
 import { useSiteContent } from "@/contexts/SiteContentContext";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { localizePersonName } from "@/data/rizz-copy-fixes";
 
 export const ProofCardItem = ({ card }: { card: ProofCard }) => {
   const { requirePick, pick } = useSiteContent();
+  const { language } = useLanguage();
+  const clientName = card.clientName ? localizePersonName(card.clientName, language) : card.clientName;
   const hasTitle = card.titleSegments.length > 0;
   const hasStats = card.statistics.length > 0;
   const hasBottomMedia = card.bottomMedia.length > 0;
@@ -24,7 +28,7 @@ export const ProofCardItem = ({ card }: { card: ProofCard }) => {
             overlay={
               showNameOnHeader
                 ? {
-                    clientName: card.clientName,
+                    clientName,
                     clientRole: pick(card.clientRole) || undefined,
                   }
                 : undefined
@@ -38,7 +42,7 @@ export const ProofCardItem = ({ card }: { card: ProofCard }) => {
           <div>
             {card.clientName && (
               <div className="text-lg font-semibold uppercase leading-tight tracking-tight text-[#F5F7FA]">
-                {card.clientName}
+                {clientName}
               </div>
             )}
             {card.clientRole && (

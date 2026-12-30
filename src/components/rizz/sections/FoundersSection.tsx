@@ -28,7 +28,7 @@ export const FoundersSection = () => {
               className="max-w-3xl font-semibold uppercase leading-[0.95] text-[#F5F7FA] text-start"
               style={{ fontSize: "clamp(2.25rem, 4.5vw, 4.5rem)", letterSpacing: "-0.05em" }}
             >
-              {requirePick(copy.titleBefore, "rizzPage.founders.titleBefore")}{" "}
+              {requirePick(copy.titleBefore, "rizzPage.founders.titleBefore")}{language === "hb" && requirePick(copy.titleBefore, "rizzPage.founders.titleBefore").endsWith(" ש") ? "" : " "}
               <span className="rizz-title-accent">
                 {requirePick(copy.titleFilmed, "rizzPage.founders.titleFilmed")}
               </span>

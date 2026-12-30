@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSiteContent } from "@/contexts/SiteContentContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 type MediaOverlayProps = {
   clientName?: string;
@@ -114,6 +115,7 @@ const YouTubeProofMedia = ({
   compact?: boolean;
   overlay?: ProofCardMediaBlockProps["overlay"];
 }) => {
+  const { language } = useLanguage();
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [embedActive, setEmbedActive] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -207,7 +209,7 @@ const YouTubeProofMedia = ({
         <iframe
           ref={iframeRef}
           src={embedUrl}
-          title={alt ?? "Proof video"}
+          title={alt ?? (language === "hb" ? "סרטון תוצאות" : "Proof video")}
           className="absolute inset-0 h-full w-full border-0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
@@ -236,7 +238,7 @@ const YouTubeProofMedia = ({
           type="button"
           onClick={handlePlay}
           className="group absolute inset-0 z-20 cursor-pointer border-0 bg-transparent p-0"
-          aria-label={alt ?? "Play video"}
+          aria-label={alt ?? (language === "hb" ? "הפעלת סרטון" : "Play video")}
         >
           <span
             className={cn(
@@ -259,6 +261,7 @@ export const ProofCardMediaBlock = ({
   overlay,
 }: ProofCardMediaBlockProps) => {
   const { pick } = useSiteContent();
+  const { language } = useLanguage();
   const fillsContainer = Boolean(className?.includes("h-full"));
   const aspect = fillsContainer
     ? undefined
@@ -347,7 +350,7 @@ export const ProofCardMediaBlock = ({
             void videoRef.current?.play();
           }}
           className="group absolute inset-0 z-20 cursor-pointer border-0 bg-transparent p-0"
-          aria-label={pick(media.alt) || "Play video"}
+          aria-label={pick(media.alt) || (language === "hb" ? "הפעלת סרטון" : "Play video")}
         >
           <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-black/70 text-white shadow-lg transition-transform group-hover:scale-105">
             <Play size={14} fill="currentColor" className="ml-0.5" />

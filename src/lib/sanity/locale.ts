@@ -1,18 +1,21 @@
+import type { ContentLocale } from "@/i18n/locale";
+import { applyCopyFixes } from "@/data/rizz-copy-fixes";
+
 export type LocaleString = { en?: string; hb?: string };
 export type LocaleText = { en?: string; hb?: string };
 
 export const pickLocale = (
   field: LocaleString | LocaleText | undefined,
-  language: "en" | "hb"
+  language: ContentLocale
 ): string => {
   if (!field) return "";
   const primary = language === "hb" ? field.hb : field.en;
-  return (primary || "").trim();
+  return applyCopyFixes((primary || "").trim(), language);
 };
 
 export const requireLocale = (
   field: LocaleString | LocaleText | undefined,
-  language: "en" | "hb",
+  language: ContentLocale,
   debugPath: string
 ): string => {
   const value = pickLocale(field, language);
