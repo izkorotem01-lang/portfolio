@@ -27,7 +27,7 @@ export const LanguageSwitcher = ({
         className,
       )}
       role="group"
-      aria-label="Language"
+      aria-label={urlLocale === "hb" ? "שפה" : "Language"}
     >
       {options.map(({ locale, label }) => {
         const active = urlLocale === locale;

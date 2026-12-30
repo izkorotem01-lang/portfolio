@@ -7,6 +7,7 @@ import {
 } from "@/components/rizz/ui/TestimonialsMarquee";
 import { useSiteContent } from "@/contexts/SiteContentContext";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { localizePersonName, localizeReviewRole } from "@/data/rizz-copy-fixes";
 import { TestimonialVideos } from "@/components/rizz/ui/TestimonialVideos";
 import {
   applyReviewIdentityOverride,
@@ -53,8 +54,8 @@ export const TestimonialsSection = () => {
           );
           return {
           id: review.id,
-          name: identity.name,
-          company: identity.company,
+          name: localizePersonName(identity.name, language),
+          company: localizeReviewRole(identity.company, language),
           quote: applyReviewTextOverride(review.id, pick(review.text) ?? ""),
           stars: review.rating || 5,
           };

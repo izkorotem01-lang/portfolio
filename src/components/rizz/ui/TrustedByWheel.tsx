@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import _Marquee from "react-fast-marquee";
 import { useSiteContent } from "@/contexts/SiteContentContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { resolveTrustedClients } from "@/lib/trustedByClients";
 
 const Marquee =
@@ -20,6 +21,7 @@ const formatClientName = (name: string) => {
 
 export const TrustedByWheel = () => {
   const { trustedClients } = useSiteContent();
+  const { language } = useLanguage();
   const mobileScrollerRef = useRef<HTMLDivElement | null>(null);
   const mobileInteractionTimeoutRef = useRef<number | null>(null);
   const isMobileInteractingRef = useRef(false);
@@ -125,7 +127,7 @@ export const TrustedByWheel = () => {
         target="_blank"
         rel="noopener noreferrer"
         className="proof-trusted-card mx-1.5"
-        aria-label={`${client.name} website`}
+        aria-label={language === "hb" ? `האתר של ${client.name}` : `${client.name} website`}
       >
         {renderCardContent(client)}
       </a>
